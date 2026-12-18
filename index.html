@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Что-то случилось. Секретное дело</title>
+<meta name="description" content="С одним хорошим человеком приключилось Событие. Какое — здесь не написано.">
+<meta property="og:title" content="Что-то случилось. Секретное дело">
+<meta property="og:description" content="С одним хорошим человеком приключилось Событие. Какое — здесь не написано.">
+<meta name="theme-color" content="#271a10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
+<style>
+:root{
+  --desk:#271a10;
+  --manila:#dcbd80;
+  --manila-dark:#c39c55;
+  --paper:#faf6ec;
+  --ink:#26231f;
+  --muted:#6f685d;
+  --red:#b3261e;
+  --hl:#fff2a8;
+  --line:#d6cdba;
+  --mono:"Courier New",ui-monospace,"Roboto Mono",Menlo,Consolas,monospace;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--ink);font-family:var(--ui);
+  background:
+    radial-gradient(120% 70% at 50% -10%,rgba(255,214,150,.16),transparent 60%),
+    repeating-linear-gradient(91deg,#2a1c12 0 4px,#2f2116 4px 9px,#281b11 9px 17px,#2c1e13 17px 23px)
+    var(--desk);
+}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+.desk{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:60px 16px 28px}
+.scene{width:100%;display:grid;justify-items:center}
+
+.btn{display:block;width:100%;padding:15px 20px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);font:700 16px/1.1 var(--ui);text-align:center;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transition:transform .15s,filter .15s,opacity .2s}
+.btn:hover{filter:brightness(1.2)}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;filter:none}
+.btn[disabled]:active{transform:none}
+.btn.small{width:auto;display:inline-block;padding:11px 16px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* ---------- обложка ---------- */
+.folder-cover{position:relative;width:min(100%,440px);padding:32px 26px 26px;border-radius:4px 16px 16px 4px;background:linear-gradient(165deg,#e8cd96 0%,var(--manila) 45%,var(--manila-dark) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.12),0 26px 50px -18px rgba(0,0,0,.75),0 3px 8px rgba(0,0,0,.35);transform:rotate(-1.4deg);transform-origin:left center}
+.folder-cover::before{content:"";position:absolute;left:0;top:-36px;width:58%;height:38px;background:#dcb97a;border-radius:0 14px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.folder-cover::after{content:attr(data-label);position:absolute;left:16px;top:-22px;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#5a4627}
+.kicker{margin:0 0 14px;font:700 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#5a4627}
+.cover h1{margin:0 0 18px;font:800 clamp(30px,8vw,42px)/1.08 var(--ui);letter-spacing:-.01em;text-transform:uppercase;color:#2a2118}
+.cover .lead{margin:0 0 24px;font:15px/1.55 var(--mono);color:#4a3a20}
+.cover .hint{margin:14px 0 0;text-align:center;font:12px/1.4 var(--mono);color:#5a4627}
+.stamp{width:max-content;margin:-8px 6px 26px auto;padding:6px 12px;border:3px double var(--red);border-radius:4px;color:var(--red);font:900 15px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;transform:rotate(6deg);opacity:.85;mix-blend-mode:multiply}
+
+/* ---------- раскрытая папка ---------- */
+.folder-open{width:min(100%,520px);position:relative}
+.tabs{display:flex;gap:4px;padding:0 14px;margin-bottom:-10px;position:relative;z-index:2}
+.tab{flex:1 1 0;min-width:0;height:44px;padding:0 4px;border:0;border-radius:10px 10px 0 0;background:#a8863f;color:#3b2c13;font:700 13px/1 var(--ui);white-space:nowrap;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:background .2s,filter .2s}
+.tab:hover{filter:brightness(1.08)}
+.tab.on{background:var(--paper)}
+.tab.locked{color:#5a4627;background:#9a7a36}
+.tab.ready{animation:pulse 1s ease-in-out 3}
+.papers{position:relative;background:var(--manila-dark);border-radius:0 4px 16px 16px;padding:9px 9px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 26px 50px -18px rgba(0,0,0,.75),0 3px 8px rgba(0,0,0,.35)}
+
+.paper{position:relative;background:var(--paper);min-height:420px;padding:22px 20px 24px;font:15.5px/1.62 var(--mono);box-shadow:0 1px 0 #fff inset,0 8px 18px -8px rgba(0,0,0,.45);animation:paperIn .35s ease-out}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--noise);opacity:.12}
+.paper p{margin:0 0 14px}
+.paper h2{margin:0 0 4px;text-align:center;font:800 19px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.paper .sub{margin:0 0 20px;text-align:center;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.paper .sub.gap{margin-top:22px}
+.center{text-align:center}
+.p-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:20px;padding-bottom:10px;border-bottom:1px dashed var(--line);font:700 11.5px/1.2 var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.p-head .case-no{color:var(--red)}
+.p-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:12px;border-top:1px dashed var(--line)}
+.progress{font:12px/1 var(--mono);color:var(--muted)}
+.next{padding:8px 0;border:0;background:none;color:var(--red);font:700 13px/1 var(--ui);cursor:pointer}
+
+/* рассекречивание */
+.doc{margin:0}
+.doc dt{margin-top:16px;font:700 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.doc dd{margin:4px 0 0}
+.entry p{margin:4px 0 10px}
+.paper .access{margin:18px 0 0;padding:10px 12px;border-radius:8px;background:#fff;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.paper .declass-note{padding:12px 14px;border-radius:8px;background:var(--hl);font-size:14px}
+.redact{position:relative;display:inline-block;max-width:100%;padding:0 3px;margin:0;border:0;background:none;font:inherit;line-height:inherit;text-align:left;cursor:pointer;vertical-align:baseline}
+.redact .secret{color:transparent;transition:color .4s .2s}
+.redact::before{content:attr(data-q);position:absolute;z-index:1;inset:0;display:grid;place-items:center;padding:0 14px;overflow:hidden;color:#9a9a9a;font:700 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:opacity .2s}
+.redact.open::before{opacity:0}
+.redact::after{content:"";position:absolute;inset:2px 0;background:linear-gradient(100deg,#171717 40%,#3a3a3a 50%,#171717 60%);background-size:220% 100%;border-radius:2px;transform-origin:right center;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.redact.open{cursor:default}
+.redact.open::after{transform:scaleX(0);animation:none}
+.redact.open .secret{color:inherit;background:linear-gradient(transparent 18%,var(--hl) 18%,var(--hl) 88%,transparent 88%)}
+@media (prefers-reduced-motion:no-preference){.redact::after{animation:sweep 2.8s linear infinite}}
+.redact:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* свидетели */
+.witness{display:grid;grid-template-columns:36px 1fr auto;align-items:center;column-gap:12px;width:100%;padding:12px 6px;border:0;border-bottom:1px dashed var(--line);background:none;text-align:left;cursor:pointer}
+.witness:last-child{border-bottom:0}
+.w-emoji{font-size:26px;line-height:1}
+.w-name{font:600 15px/1.3 var(--ui)}
+.w-act{font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.w-quote{grid-column:2/-1;max-height:0;overflow:hidden;font:italic 14px/1.5 var(--mono);color:#3d3831;transition:max-height .4s ease,margin .4s ease}
+.witness.open .w-quote{max-height:190px;margin-top:10px}
+.witness.open .w-act{visibility:hidden}
+.witness:hover .w-act{text-decoration:underline}
+
+/* вещдоки */
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.evidence{aspect-ratio:1;padding:0;border:0;background:none;perspective:800px;cursor:pointer}
+.e-inner{position:relative;display:block;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.evidence.flipped .e-inner{transform:rotateY(180deg)}
+.e-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 10px;border-radius:6px;background:#fff;border:1px solid #e6ddc9;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.e-tag{position:absolute;top:8px;left:10px;font:700 11px/1 var(--mono);letter-spacing:.08em;color:var(--red)}
+.e-emoji{font-size:46px;line-height:1}
+.e-tap{font:11px/1 var(--mono);color:var(--muted)}
+.e-back{transform:rotateY(180deg);align-items:flex-start;justify-content:center;background:#fffbe8;font:13px/1.5 var(--mono);text-align:left}
+.evidence:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+
+/* карточки-кнопки: версии и реакции */
+.opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font:600 14px/1.25 var(--ui);text-align:left;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s,border-color .2s}
+.opt .oe{font-size:24px;line-height:1}
+.opt:hover{transform:translateY(-1px);box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
+.opt.chosen{background:var(--hl);border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+/* нечётная последняя карточка занимает весь ряд, чтобы сетка не оставляла дыру */
+.opt-grid > .opt:last-child:nth-child(odd){grid-column:1 / -1}
+.version-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:14px 0 0!important;padding:12px 14px;border-radius:8px;background:var(--hl);font-size:15px}
+.version-line .next{margin-left:auto}
+
+/* конверт */
+.env-wrap{margin-top:22px;text-align:center}
+.env-lead{margin:14px 0 0;font:italic 13px/1.5 var(--mono);color:var(--muted)}
+.envelope{position:relative;width:min(100%,300px);aspect-ratio:8/5;margin:0 auto 18px;perspective:700px;filter:drop-shadow(0 16px 16px rgba(0,0,0,.3));transition:opacity .35s,transform .35s}
+.envelope>*{position:absolute}
+.env-back{inset:0;z-index:1;background:#e6d7b5;border-radius:6px}
+.env-flap{left:0;top:0;width:100%;height:55%;z-index:5;background:#dccb9f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .5s ease-in-out}
+.env-letter{left:7%;top:8%;width:86%;height:84%;z-index:3;display:grid;place-items:center;background:var(--paper);border-radius:4px;color:var(--red);font:900 40px/1 var(--mono);box-shadow:0 4px 10px -4px rgba(0,0,0,.4);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.env-front{inset:0;z-index:4;background:#f0e4c8;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:6px}
+.env-label{left:0;right:0;bottom:12%;z-index:4;font:700 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6b5631}
+.env-seal{left:50%;top:55%;z-index:6;width:46px;height:46px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9483d,var(--red) 70%);color:#fff;font:900 20px/1 var(--mono);box-shadow:0 2px 4px rgba(0,0,0,.35);transition:transform .3s,opacity .3s}
+.opening .env-flap{z-index:2;transform:rotateX(180deg)}
+.opening .env-letter{transform:translateY(-62%)}
+.opening .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.opening .envelope{opacity:0;transform:scale(.92);transition-delay:1s}
+.opening #env-stage{pointer-events:none}
+.opening .fade{opacity:0;transition:opacity .3s}
+
+/* вскрытие */
+#reveal:not([hidden]){animation:fadeUp .5s ease-out}
+.r-kicker{font:700 11.5px/1.3 var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.r-headline{margin:0;min-height:2.2em;font:900 clamp(36px,11vw,56px)/1.08 var(--ui);letter-spacing:-.02em;text-transform:uppercase}
+.r-headline.typing::after{content:"▍";color:var(--red);animation:blink 1s steps(1) infinite}
+.findings,.decode{margin:0;padding-left:1.25em}
+.findings li,.decode li{margin-bottom:12px;padding-left:4px}
+.findings li::marker,.decode li::marker{font-weight:700;color:var(--red)}
+.stamp-area{position:relative;overflow:hidden;min-height:190px;display:grid;place-items:center;margin:16px 0 4px;padding:16px;border:2px dashed var(--line);border-radius:10px}
+.stamp-area::before{content:"место для печати";position:absolute;top:9px;left:12px;font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a69d8c}
+.big-stamp{position:absolute;inset:0;margin:auto;width:172px;height:172px;border-radius:50%;border:5px solid var(--red);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 7px var(--red);display:grid;place-content:center;gap:5px;text-align:center;color:var(--red);text-transform:uppercase;mix-blend-mode:multiply;opacity:0;transform:scale(2.6) rotate(-22deg);pointer-events:none}
+.big-stamp span{font:900 17px/1 var(--mono);letter-spacing:.04em}
+.big-stamp small{font:700 11px/1 var(--mono);letter-spacing:.2em}
+.slammed .big-stamp{animation:slam .5s cubic-bezier(.2,1.2,.3,1) forwards}
+#reveal-rest:not([hidden]){animation:fadeUp .5s ease-out}
+.r-verdict{padding:12px 14px;border-left:3px solid var(--red);background:#fff}
+.reactions{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line)}
+.react-out{margin-top:16px;padding:14px;border-radius:8px;background:#fff;box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}
+.ro-label{margin:0 0 6px!important;font:700 11px/1 var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ro-text{margin:0 0 14px;font:italic 15px/1.5 var(--mono)}
+.protocol{margin:14px 0 0!important;font-size:12.5px;color:var(--muted)}
+.final{margin-top:20px}
+.final .btn{margin-top:6px}
+
+/* служебное */
+.sound{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:5;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(250,246,236,.25);border-radius:50%;background:rgba(250,246,236,.12);color:#f3ead2;cursor:pointer}
+.sound[aria-pressed="false"] .ic-on,.sound[aria-pressed="true"] .ic-off{display:none}
+.toast{position:fixed;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));z-index:6;width:max-content;max-width:calc(100vw - 32px);margin:0 auto;padding:11px 18px;border-radius:999px;background:#1c1a17;color:#f3ead2;font:500 14px/1.35 var(--ui);text-align:center;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .25s,transform .25s;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+.toast.show{opacity:1;transform:translateY(0)}
+#confetti{position:fixed;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+
+/* анимации */
+#case:not([hidden])>*{animation:caseIn .5s ease-out}
+.cover.leaving .folder-cover{animation:coverOut .45s ease-in forwards}
+.shake{animation:shake .4s}
+@keyframes caseIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@keyframes paperIn{from{opacity:0;transform:translateY(6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes coverOut{to{transform:perspective(1200px) rotateY(-100deg) rotate(-1.4deg);opacity:0}}
+@keyframes sweep{to{background-position:-120% 0}}
+@keyframes pulse{50%{filter:brightness(1.25);box-shadow:0 0 0 4px rgba(179,38,30,.35)}}
+@keyframes slam{60%{transform:scale(.94) rotate(-9deg);opacity:1}100%{transform:scale(1) rotate(-10deg);opacity:.9}}
+@keyframes shake{20%{transform:translate(-3px,2px) rotate(-.4deg)}40%{transform:translate(3px,-2px) rotate(.4deg)}60%{transform:translate(-2px,1px)}80%{transform:translate(2px,-1px)}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<button id="sound" class="sound" type="button" aria-pressed="true" aria-label="Выключить звук">
+  <svg class="ic-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <svg class="ic-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<main class="desk">
+
+  <!-- Обложка: ни слова о том, что случилось -->
+  <section id="cover" class="scene cover">
+    <div class="folder-cover" data-label="Только друзьям">
+      <p class="kicker"><span class="case-no"></span></p>
+      <h1>Что-то случилось</h1>
+      <div class="stamp">Секретно</div>
+      <p class="lead">С одним хорошим человеком — ты знаешь кем — приключилось Событие. Какое именно, здесь не написано. Совсем. Правда — в запечатанном конверте в конце.</p>
+      <button class="btn" id="open" type="button">Принять дело</button>
+      <p class="hint">Нажимай на всё чёрное и подозрительное</p>
+    </div>
+  </section>
+
+  <!-- Материалы дела -->
+  <section id="case" class="scene" hidden>
+    <div class="folder-open">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" type="button" data-tab="log">Хроника</button>
+        <button class="tab" role="tab" type="button" data-tab="wit">Свидетели</button>
+        <button class="tab" role="tab" type="button" data-tab="evi">Вещдоки</button>
+        <button class="tab locked" role="tab" type="button" data-tab="concl">Конверт</button>
+      </div>
+
+      <div class="papers">
+
+        <!-- Лист 1: смутная хроника -->
+        <article class="paper" id="tab-log" role="tabpanel">
+          <header class="p-head"><span><span class="case-no"></span> · л. 1 из 4</span><span>Секретно</span></header>
+          <h2>Хроника событий</h2>
+          <p class="sub">понедельник — пятница. Записи с натуры, часть — под грифом</p>
+          <dl class="doc" id="chronicle"></dl>
+          <p class="access" id="access"></p>
+          <p class="env-lead center">Что это было — до сих пор неясно. Возможно, прояснят свидетели.</p>
+          <footer class="p-foot">
+            <span class="progress"></span>
+            <button class="next" type="button" data-next="wit">Дальше: свидетели →</button>
+          </footer>
+        </article>
+
+        <!-- Лист 2: свидетели -->
+        <article class="paper" id="tab-wit" role="tabpanel" hidden>
+          <header class="p-head"><span><span class="case-no"></span> · л. 2 из 4</span><span>Секретно</span></header>
+          <h2>Показания свидетелей</h2>
+          <p class="sub">опрошены все, кто был рядом. Нажми, чтобы допросить</p>
+          <div id="wit-list"></div>
+          <footer class="p-foot">
+            <span class="progress"></span>
+            <button class="next" type="button" data-next="evi">Дальше: вещдоки →</button>
+          </footer>
+        </article>
+
+        <!-- Лист 3: улики и ложные следы -->
+        <article class="paper" id="tab-evi" role="tabpanel" hidden>
+          <header class="p-head"><span><span class="case-no"></span> · л. 3 из 4</span><span>Секретно</span></header>
+          <h2>Вещественные доказательства</h2>
+          <p class="sub">изъяты с места событий. Переверни, чтобы прочитать протокол</p>
+          <div class="ev-grid" id="ev-grid"></div>
+          <footer class="p-foot">
+            <span class="progress"></span>
+            <button class="next" type="button" data-next="concl">К конверту →</button>
+          </footer>
+        </article>
+
+        <!-- Лист 4: версия и конверт -->
+        <article class="paper" id="tab-concl" role="tabpanel" hidden>
+          <header class="p-head"><span><span class="case-no"></span> · л. 4 из 4</span><span>Окончено</span></header>
+
+          <div id="env-stage">
+            <h2 class="fade">Версия следствия</h2>
+            <p class="sub fade">материалы изучены. Что, по-твоему, случилось?</p>
+            <div class="opt-grid fade" id="versions"></div>
+            <p class="version-line fade" id="version-line" hidden>Твоя версия: <b class="vl-text"></b><button class="next" id="rechoose" type="button">передумать</button></p>
+            <div class="env-wrap">
+              <div class="envelope" aria-hidden="true">
+                <div class="env-back"></div>
+                <div class="env-flap"></div>
+                <div class="env-letter">?</div>
+                <div class="env-front"></div>
+                <div class="env-label">Вскрыть в последнюю очередь</div>
+                <div class="env-seal">С</div>
+              </div>
+              <button class="btn fade" id="open-env" type="button" disabled>Сначала выбери версию</button>
+              <p class="env-lead">Правда внутри. Но сначала следствие обязано назвать версию.</p>
+            </div>
+          </div>
+
+          <!-- Вскрытие -->
+          <section id="reveal" hidden>
+            <p class="r-kicker">вскрыто в присутствии следователя</p>
+            <p class="r-headline" id="headline"></p>
+            <div class="stamp-area" id="stamp-area">
+              <div class="big-stamp" aria-hidden="true"><span>Подтверждено</span><small>дело закрыто</small></div>
+            </div>
+
+            <div id="reveal-rest" hidden>
+              <p class="r-verdict" id="guess-verdict"></p>
+
+              <div class="reactions">
+                <h2>Теперь всё сходится</h2>
+                <p class="sub">расшифровка вещдоков</p>
+                <ul class="decode">
+                  <li><b>Письмо с пометкой «Оффер»</b> — оказалось от банка: «выгодное предложение».</li>
+                  <li><b>Записка «новая роль»</b> — страница из корпоративного календаря: «найди свою роль в команде». Нашлась.</li>
+                  <li><b>График со стрелкой вверх</b> — счётчик кофе за декабрь. Единственное, что выросло.</li>
+                  <li><b>Обведённая дата в календаре</b> — последний рабочий день. Теперь о ней знаешь и ты.</li>
+                </ul>
+                <p class="declass-note">Хроника к этому моменту рассекречена полностью — там было больше, чем показывали. Листай назад.</p>
+
+                <h2>Теперь серьёзно</h2>
+                <ol class="findings">
+                  <li>Меня уволили. В понедельник сдаю ноутбук и прощаюсь с HR.</li>
+                  <li>Я в порядке. Не «в порядке» из вежливости, а по-настоящему.</li>
+                  <li>Дальше будет: отдых, хорошие вакансии и что-нибудь получше.</li>
+                  <li>Друзьям, дошедшим досюда, — объявляется благодарность.</li>
+                </ol>
+
+                <p class="sub gap">теперь твоя очередь. Выбери официальную реакцию</p>
+                <div class="opt-grid" id="react-grid"></div>
+                <div class="react-out" id="react-out" hidden>
+                  <p class="ro-label">Текст для отправки автору дела</p>
+                  <blockquote class="ro-text" id="react-text"></blockquote>
+                  <span id="send"></span>
+                </div>
+                <p class="protocol" id="protocol" hidden></p>
+                <div class="final" id="final" hidden>
+                  <p>Спасибо, что теперь ты в курсе. Будни скоро освободятся — зови.</p>
+                  <button class="btn ghost" id="share" type="button">Посвятить в дело ещё одного друга</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Настройки: поменяй под себя ───────────────────────────── */
+  const CONFIG = {
+    date: '',      // дата дела «ГГГГ-ММ-ДД»; пусто — день, когда открыли страницу
+    telegram: '',  // имя пользователя в Telegram без @ — реакция друга откроет чат с тобой
+    whatsapp: '',  // или номер вида 79991234567
+    sound: true,   // тихие звуки бумаги, печати и штампа
+  };
+
+  const HEADLINE = 'Меня уволили.';
+
+  // Хроника: день, видимая запись и фрагмент под грифом (q — подпись на чёрной полосе)
+  const CHRONICLE = [
+    { day: 'Понедельник, 14.12', text: 'День как день. Календарь полон, настроение рабочее, никто ничего не подозревает.' },
+    { day: 'Вторник, 15.12', text: 'Состоялся разговор. Двадцать минут. Успели обсудить прошлое, будущее и одну дату.', q: 'какую дату?', secret: 'Последнюю. Какое это число — не скажу: оно в конверте.' },
+    { day: 'Среда, 16.12', text: 'На работе. Всё как обычно, только задач стало заметно меньше.', q: 'почему меньше?', secret: 'Так стало после вторника. Объяснять никто не спешит.' },
+    { day: 'Четверг, 17.12', text: 'На работе. Кофемашина ещё не знает. Она узнает последней.', q: 'чего не знает кофемашина?', secret: 'Что кофе по корпоративной карте — теперь ограниченная серия.' },
+    { day: 'Пятница, 18.12', text: 'Пятница. Я на работе. Как ни в чём не бывало. Только теперь я точно знаю, сколько понедельников осталось.', q: 'сколько понедельников?', secret: 'Столько, сколько поместится до одной обведённой даты в календаре.' },
+  ];
+
+  const WITNESSES = [
+    { emoji: '☕', name: 'Кружка',    quote: 'Пока на месте. Но уже в курсе, что скоро переедет. Куда — не уточняют.' },
+    { emoji: '🪴', name: 'Фикус',     quote: 'Мне уже обещали, что заберут первым. Осталось узнать, когда.' },
+    { emoji: '⏰', name: 'Будильник', quote: 'Услышал обещание «больше так не будет». Спать или вставать — не уточнили.' },
+    { emoji: '📋', name: 'Дедлайн',   quote: 'Со мной стали подозрительно спокойны. Как будто я последний.' },
+    { emoji: '📅', name: 'Календарь', quote: 'Все встречи на месте. Кроме одной даты: она помечена, но пустая.' },
+    { emoji: '🪪', name: 'Бейдж',     quote: 'Пока открываю все двери. По секрету: это ненадолго.' },
+  ];
+
+  // Среди вещдоков есть ложные следы — они расшифровываются только в финале
+  const EVIDENCE = [
+    { emoji: '📄', text: 'Лист с печатью. Одна страница. Подписана в двух местах.' },
+    { emoji: '✉️', text: 'Письмо с пометкой «Оффер». Прочитано дважды.' },
+    { emoji: '☕', text: 'Кружка «Лучший сотрудник». Пока на месте, но уже прощается.' },
+    { emoji: '🎭', text: 'Записка «новая роль». Почерк незнакомый.' },
+    { emoji: '🗓️', text: 'Страница календаря. Одна дата обведена. Какая — не разглядеть.' },
+    { emoji: '📈', text: 'График со стрелкой вверх. Прикреплён к монитору.' },
+  ];
+
+  // Версии, из которых друг выбирает до вскрытия конверта. wrong — ответ на неверную версию
+  const VERSIONS = [
+    { emoji: '🪑', label: 'Переход на другую роль',  wrong: 'Тепло. Роль действительно сменилась: теперь я — свободный агент.' },
+    { emoji: '🚀', label: 'Оффер из другой компании', wrong: 'Пока нет. Но резюме уже обновлено, так что вопрос времени.' },
+    { emoji: '💼', label: 'Увольнение',              wrong: null }, // правда
+    { emoji: '📈', label: 'Повышение',               wrong: 'Увы, нет. Двигаться теперь можно только вверх.' },
+  ];
+
+  const REACTIONS = [
+    { emoji: '🤗', label: 'Обнять',              text: 'Обнимаю. Ты молодец, и всё будет отлично.' },
+    { emoji: '📨', label: 'Прислать вакансию',   text: 'Держи вакансию. Кажется, это твоё.' },
+    { emoji: '🤐', label: 'Дать неделю тишины', text: 'Обещаю неделю не спрашивать, как поиск.' },
+  ];
+  /* ──────────────────────────────────────────────────────────── */
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pad = n => String(n).padStart(2, '0');
+
+  // Номер дела: дата + месяц
+  const caseDate = CONFIG.date ? new Date(CONFIG.date + 'T12:00:00') : new Date();
+  const caseNo = `Дело № ${caseDate.getFullYear()}-${pad(caseDate.getMonth() + 1)}/${pad(caseDate.getDate())}`;
+  $$('.case-no').forEach(el => { el.textContent = caseNo; });
+
+  /* ── Звук: синтез на месте, без файлов ── */
+  let audioCtx = null;
+  function ac() {
+    if (!CONFIG.sound) return null;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  // шелест бумаги / стук клавиш
+  function rustle(dur, freq, gain) {
+    const a = ac(); if (!a) return;
+    const buf = a.createBuffer(1, Math.max(1, a.sampleRate * dur | 0), a.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+    const src = a.createBufferSource(); src.buffer = buf;
+    const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = .9;
+    const g = a.createGain(); g.gain.value = gain;
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+  }
+  // удар штампа
+  function thud() {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(40, t + .25);
+    g.gain.setValueAtTime(.6, t); g.gain.exponentialRampToValueAtTime(.001, t + .32);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .34);
+    rustle(.1, 350, .3);
+  }
+  // «достижение»
+  function chime() {
+    const a = ac(); if (!a) return;
+    [659.25, 987.77].forEach((freq, i) => {
+      const t = a.currentTime + i * .12, o = a.createOscillator(), g = a.createGain();
+      o.type = 'triangle'; o.frequency.value = freq;
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(.16, t + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, t + .6);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .65);
+    });
+  }
+
+  const soundBtn = $('#sound');
+  function drawSound() {
+    soundBtn.setAttribute('aria-pressed', String(CONFIG.sound));
+    soundBtn.setAttribute('aria-label', CONFIG.sound ? 'Выключить звук' : 'Включить звук');
+  }
+  soundBtn.addEventListener('click', () => {
+    CONFIG.sound = !CONFIG.sound;
+    soundBtn.setAttribute('aria-pressed', String(CONFIG.sound));
+    drawSound();
+  });
+  drawSound();
+
+  /* ── Конфетти ── */
+  const canvas = $('#confetti'), c2d = canvas.getContext('2d');
+  let parts = [], raf = 0, last = 0;
+  function resize() {
+    const r = devicePixelRatio || 1;
+    canvas.width = innerWidth * r; canvas.height = innerHeight * r;
+    c2d.setTransform(r, 0, 0, r, 0, 0);
+  }
+  addEventListener('resize', resize); resize();
+  function burst(x, y) {
+    if (calm) return;
+    const colors = ['#b3261e', '#dcbd80', '#f5c518', '#2a9d8f', '#faf6ec', '#e76f51'];
+    for (let i = 0; i < 160; i++) {
+      const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
+      parts.push({
+        x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 5,
+        w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
+        rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+        life: 1, decay: .006 + Math.random() * .008,
+        c: colors[i % colors.length], round: Math.random() < .3,
+      });
+    }
+    cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(fall);
+  }
+  function fall(t) {
+    const dt = Math.min(32, t - last) / 16.67 || 1; last = t;
+    c2d.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 40);
+    for (const p of parts) {
+      p.vy += .22 * dt; p.vx *= .992; p.vy *= .992;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.life -= p.decay * dt;
+      c2d.save();
+      c2d.globalAlpha = Math.max(0, Math.min(1, p.life * 2));
+      c2d.translate(p.x, p.y); c2d.rotate(p.rot); c2d.fillStyle = p.c;
+      if (p.round) { c2d.beginPath(); c2d.arc(0, 0, p.w / 2, 0, 7); c2d.fill(); }
+      else c2d.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.rot)) + 1);
+      c2d.restore();
+    }
+    if (parts.length) raf = requestAnimationFrame(fall);
+    else { c2d.clearRect(0, 0, innerWidth, innerHeight); last = 0; }
+  }
+
+  /* ── Мелочи ── */
+  let toastTimer;
+  function toast(msg, ms = 2800) {
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* пробуем запасной путь */ }
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { /* не вышло */ }
+    ta.remove(); return ok;
+  }
+  function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  function toTop() { if (scrollY > 24) scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }
+  // Печать на пишущей машинке
+  function typewrite(el, text, ms) {
+    el.textContent = '';
+    el.classList.add('typing');
+    if (calm) { el.textContent = text; el.classList.remove('typing'); return; }
+    let i = 0;
+    (function step() {
+      el.textContent = text.slice(0, ++i);
+      if (i % 2 === 0) rustle(.015, 3400, .05);
+      if (i < text.length) setTimeout(step, ms);
+      else el.classList.remove('typing');
+    })();
+  }
+
+  /* ── Обложка → дело ── */
+  $('#open').addEventListener('click', () => {
+    rustle(.2, 1100, .14);
+    if (calm) { enterCase(); return; }
+    $('#cover').classList.add('leaving');
+    setTimeout(enterCase, 430);
+  });
+  function enterCase() {
+    $('#cover').hidden = true;
+    $('#case').hidden = false;
+    show('log');
+  }
+
+  /* ── Вкладки папки ── */
+  const tabs = $$('.tab');
+  const visited = new Set();
+  function show(id) {
+    tabs.forEach(t => {
+      const on = t.dataset.tab === id;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on);
+    });
+    $$('.paper').forEach(p => { p.hidden = p.id !== 'tab-' + id; });
+    if (id === 'concl' || visited.has(id)) return;
+    visited.add(id);
+    $$('.progress').forEach(el => { el.textContent = `Изучено: ${visited.size} из 3`; });
+    if (visited.size === 3) unlock();
+  }
+  function unlock() {
+    const t = $('.tab.locked');
+    t.classList.remove('locked'); t.classList.add('ready');
+    t.textContent = 'Конверт';
+    chime(); toast('Всё изучено — можно к конверту');
+  }
+  tabs.forEach(t => t.addEventListener('click', () => {
+    if (t.classList.contains('locked')) { shake(t); toast('Сначала изучи остальные листы дела'); return; }
+    if (t.classList.contains('on')) return;
+    rustle(.09, 1600, .09);
+    show(t.dataset.tab); toTop();
+  }));
+  $$('.next').forEach(b => b.addEventListener('click', () => $(`.tab[data-tab="${b.dataset.next}"]`).click()));
+
+  /* ── Хроника и уровень допуска ── */
+  // До вскрытия конверта можно рассекретить не всё: часть записей останется под грифом
+  const ACCESS = 3;
+  let reveals = 0;
+  const chronicle = $('#chronicle');
+  CHRONICLE.forEach(row => {
+    const item = document.createElement('div');
+    item.className = 'entry';
+    item.innerHTML = `<dt>${row.day}</dt><dd><p>${row.text}</p>${row.secret
+      ? `<button class="redact" type="button" data-q="${row.q}" aria-label="Рассекретить: ${row.q}"><span class="secret">${row.secret}</span></button>`
+      : ''}</dd>`;
+    chronicle.appendChild(item);
+  });
+  function drawAccess() {
+    const left = ACCESS - reveals;
+    $('#access').innerHTML = left > 0
+      ? `Уровень допуска: можно рассекретить ещё <b>${left}</b> ${left === 1 ? 'фрагмент' : 'фрагмента'}. Остальное — после конверта.`
+      : 'Допуск исчерпан. Нерассекреченное — в самом конце.';
+  }
+  drawAccess();
+  $$('.redact').forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('open')) return;
+    if (reveals >= ACCESS) { shake(b); toast('Допуск исчерпан — остальное после конверта'); return; }
+    b.classList.add('open'); b.removeAttribute('aria-label');
+    reveals++; drawAccess();
+    rustle(.06, 2600, .1);
+  }));
+  function declassify() {
+    $$('.redact').forEach(b => { b.classList.add('open'); b.removeAttribute('aria-label'); });
+    $('#access').textContent = 'Гриф снят: хроника рассекречена полностью.';
+  }
+
+  /* ── Свидетели ── */
+  const witList = $('#wit-list');
+  WITNESSES.forEach(w => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'witness';
+    b.innerHTML = `<span class="w-emoji" aria-hidden="true">${w.emoji}</span><span class="w-name">${w.name}</span><span class="w-act">Допросить</span><span class="w-quote"></span>`;
+    b.addEventListener('click', () => {
+      if (b.classList.contains('open')) return;
+      b.classList.add('open');
+      typewrite($('.w-quote', b), w.quote, 24);
+    });
+    witList.appendChild(b);
+  });
+
+  /* ── Вещдоки ── */
+  const evGrid = $('#ev-grid');
+  EVIDENCE.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'evidence';
+    b.setAttribute('aria-label', `Вещдок ${i + 1}. Перевернуть`);
+    b.innerHTML = `<span class="e-inner">
+      <span class="e-face"><span class="e-tag">В-${i + 1}</span><span class="e-emoji" aria-hidden="true">${e.emoji}</span><span class="e-tap">переверни</span></span>
+      <span class="e-face e-back">${e.text}</span>
+    </span>`;
+    b.addEventListener('click', () => { b.classList.toggle('flipped'); rustle(.08, 1300, .08); });
+    evGrid.appendChild(b);
+  });
+
+  /* ── Версия следствия ── */
+  let chosen = -1;
+  const versions = $('#versions');
+  VERSIONS.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt';
+    b.innerHTML = `<span class="oe" aria-hidden="true">${v.emoji}</span>${v.label}`;
+    b.addEventListener('click', () => chooseVersion(i));
+    versions.appendChild(b);
+  });
+  function chooseVersion(i) {
+    chosen = i;
+    versions.hidden = true;
+    $('.vl-text').textContent = `${VERSIONS[i].emoji} ${VERSIONS[i].label}`;
+    $('#version-line').hidden = false;
+    const btn = $('#open-env');
+    btn.disabled = false; btn.textContent = 'Вскрыть конверт';
+    rustle(.08, 1500, .08);
+  }
+  // Список версий возвращается, а текущая версия остаётся на виду — пока не выберут другую
+  $('#rechoose').addEventListener('click', () => {
+    versions.hidden = false;
+  });
+
+  /* ── Вскрытие конверта ── */
+  $('#open-env').addEventListener('click', () => {
+    const sheet = $('#tab-concl');
+    if (sheet.classList.contains('opening')) return;
+    sheet.classList.add('opening');
+    rustle(.18, 900, .16);
+    setTimeout(reveal, calm ? 0 : 1350);
+  });
+  function reveal() {
+    $('#env-stage').hidden = true;
+    const panel = $('#reveal');
+    panel.hidden = false;
+    scrollTo({ top: 0, behavior: 'auto' });
+    const headline = $('#headline'), text = HEADLINE;
+    const typed = calm ? 0 : text.length * 75 + 150;
+    typewrite(headline, text, 75);
+    setTimeout(() => {
+      $('#stamp-area').classList.add('slammed');
+      thud(); shake(panel);
+      const r = $('.big-stamp').getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2);
+      // Оценка версии — только теперь, когда правда на столе
+      const v = VERSIONS[chosen];
+      $('#guess-verdict').innerHTML = v.wrong === null
+        ? `Твоя версия: <b>${v.label}</b>. Точно. Следствие сработало блестяще.`
+        : `Твоя версия: <b>${v.label}</b>. Не подтвердилась. ${v.wrong}`;
+      declassify();
+      $('#reveal-rest').hidden = false;
+      toTop();
+      chime(); toast('Достижение: официально в курсе');
+    }, typed);
+  }
+
+  /* ── Реакции ── */
+  const reactGrid = $('#react-grid');
+  REACTIONS.forEach(r => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt';
+    b.innerHTML = `<span class="oe" aria-hidden="true">${r.emoji}</span>${r.label}`;
+    b.addEventListener('click', () => {
+      $$('#react-grid .opt').forEach(x => x.classList.toggle('chosen', x === b));
+      $('#react-out').hidden = false;
+      $('#react-text').textContent = r.text;
+      $('#protocol').hidden = false;
+      $('#protocol').textContent = `Реакция «${r.label}» занесена в протокол.`;
+      $('#final').hidden = false;
+      $('#send').replaceWith(sendControl(r.text));
+      $('#react-out').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+    });
+    reactGrid.appendChild(b);
+  });
+  // Кнопка под текстом реакции: открывает мессенджер с готовым сообщением или просто копирует
+  function sendControl(text) {
+    const enc = encodeURIComponent(text);
+    const href = CONFIG.telegram ? `https://t.me/${encodeURIComponent(CONFIG.telegram)}?text=${enc}`
+      : CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${enc}` : '';
+    const el = document.createElement(href ? 'a' : 'button');
+    if (href) { el.href = href; el.target = '_blank'; el.rel = 'noopener'; }
+    else el.type = 'button';
+    el.id = 'send'; el.className = 'btn small';
+    el.textContent = CONFIG.telegram ? 'Отправить в Telegram' : CONFIG.whatsapp ? 'Отправить в WhatsApp' : 'Скопировать текст';
+    if (!href) el.addEventListener('click', async () => {
+      toast(await copyText(text) ? 'Скопировано — отправь это автору дела' : 'Не получилось скопировать, выдели текст вручную');
+    });
+    return el;
+  }
+
+  /* ── Поделиться ── */
+  $('#share').addEventListener('click', async () => {
+    if (!/^https?:$/.test(location.protocol)) { toast('Отправь этот файл другу как вложение'); return; }
+    if (navigator.share) { navigator.share({ title: document.title, text: 'Материалы дела. Только для друзей.', url: location.href }).catch(() => {}); return; }
+    toast(await copyText(location.href) ? 'Ссылка скопирована' : 'Не получилось скопировать ссылку');
+  });
+})();
+</script>
+</body>
+</html>
